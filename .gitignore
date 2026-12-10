@@ -1,0 +1,11 @@
+build/
+
+.cache/
+
+compile_commands.json
+
+report/
+
+results/
+
+tests/data/
