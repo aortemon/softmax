@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Построение графиков по results/benchmark.csv."""
 
 import argparse
 from pathlib import Path
@@ -73,7 +72,7 @@ def plot_omp_speedup(df: pd.DataFrame, out_dir: Path, prefix: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--csv", default="results/benchmark.csv",
                         help="path to benchmark CSV")
     parser.add_argument("--out", default="results/plots",
@@ -93,11 +92,9 @@ def main() -> None:
     if grid.empty:
         raise SystemExit("No task=softmax rows in CSV")
 
-    # Фиксируем M, по X откладываем N.
     for metric, ylabel in METRICS:
         plot_metric(grid, metric, ylabel, "N", "M", out_dir, args.prefix)
 
-    # Второй вариант осей: фиксируем N, по X откладываем M.
     for metric, ylabel in METRICS:
         plot_metric(grid, metric, ylabel, "M", "N", out_dir, args.prefix)
 

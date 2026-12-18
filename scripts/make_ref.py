@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Генерация эталонных данных softmax (numpy, float32, row-major)."""
 
 import json
 from pathlib import Path
 
 import numpy as np
 
-# Кейсы включают "нечётные" размеры для проверки хвостов векторизации.
 CASES = [
     (1, 1),
     (2, 3),
@@ -29,7 +27,6 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "tests" / "data"
 def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Удаляем старые эталоны, чтобы не осталось устаревших кейсов.
     for old in list(DATA_DIR.glob("X_*.bin")) + list(DATA_DIR.glob("Y_*.bin")):
         old.unlink()
 
@@ -38,7 +35,6 @@ def main() -> None:
 
     for m, n in CASES:
         x = rng.standard_normal((m, n), dtype=np.float32)
-        # Большие сдвиги проверяют численную устойчивость (вычитание максимума).
         if m >= 1:
             x[0] += np.float32(1000.0)
         if m >= 2:

@@ -22,14 +22,14 @@ std::mutex& registry_mutex() {
     return m;
 }
 
-}  // namespace
+}
 
 void register_softmax_impl(const SoftmaxImpl& impl) {
     std::lock_guard<std::mutex> lock(registry_mutex());
     auto& impls = registry();
     for (const auto& existing : impls) {
         if (existing.name == impl.name) {
-            return; 
+            return;
         }
     }
     impls.push_back(impl);

@@ -50,7 +50,7 @@ double measure_ms(const SoftmaxImpl& impl, const float* x, float* y, int M, int 
     return samples[samples.size() / 2];
 }
 
-}  // namespace
+}
 
 TEST(SoftmaxPerformance, ThroughputSmoke) {
 #ifdef SOFTMAX_USE_CUDA

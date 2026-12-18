@@ -274,7 +274,7 @@ void write_env_json(const std::filesystem::path& path, int physical_cores) {
         << "}\n";
 }
 
-}  // namespace
+}
 
 int main(int argc, char** argv) {
 #ifdef SOFTMAX_USE_CUDA

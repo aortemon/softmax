@@ -88,7 +88,7 @@ void compute_errors(const std::vector<float>& y, const std::vector<float>& ref,
     }
 }
 
-}  // namespace
+}
 
 TEST(SoftmaxFunctional, MatchesNumpyReference) {
 #ifdef SOFTMAX_USE_CUDA

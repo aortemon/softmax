@@ -130,7 +130,7 @@ void softmax_cuda(const float* x, float* y, int M, int N) {
                "cudaMemcpy(D2H)");
 }
 
-}  // namespace
+}
 
 void register_cuda_impl() {
     static std::once_flag flag;

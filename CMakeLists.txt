@@ -39,7 +39,7 @@ if(USE_CUDA)
     set_target_properties(softmax_cuda PROPERTIES
         CUDA_STANDARD 17
         CUDA_STANDARD_REQUIRED ON
-        CUDA_ARCHITECTURES 86          # RTX 3050 Ti = Ampere sm_86
+        CUDA_ARCHITECTURES 86
         POSITION_INDEPENDENT_CODE ON
     )
     target_compile_options(softmax_cuda PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3>)

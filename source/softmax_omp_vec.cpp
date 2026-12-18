@@ -115,7 +115,7 @@ void softmax_row_scalar(const float* row, float* out, int N) {
 
 #endif
 
-}  // namespace
+}
 
 void softmax_omp_vec(const float* x, float* y, int M, int N) {
     if (M <= 0 || N <= 0) {

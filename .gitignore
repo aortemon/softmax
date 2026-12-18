@@ -9,3 +9,5 @@ report/
 results/
 
 tests/data/
+
+*cache*
